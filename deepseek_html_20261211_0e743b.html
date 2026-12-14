@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسانه لوکس | مجله آموزشی و خبری</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0F1E2E; --secondary:#243B53; --accent-gold:#C5A059; --accent-bronze:#8A6623;
+  --bg-level1:#FAF9F6; --bg-level2:#FFFFFF; --bg-level3:#F2EFE9; --bg-level4:#0F1E2E;
+  --border-light:#E5DFD3; --text-heading:#111315; --text-body:#2B2F36; --text-muted:#5C626E;
+  --text-on-dark:#F8F7F4;
+  --success-text:#1B6B4A; --success-bg:#ECF7F1; --error-text:#B42318; --error-bg:#FEF3F2;
+  --warning-text:#B54708; --warning-bg:#FFFAEB; --info-text:#1D4ED8; --info-bg:#EFF6FF;
+  --shadow-card:0 4px 20px -2px rgba(15,30,46,.05);
+  --shadow-hover:0 14px 32px -4px rgba(15,30,46,.10);
+  --radius-card:16px; --radius-image:12px; --radius-btn:10px; --radius-badge:9999px;
+  --section-gap:88px; --page-padding:40px; --container-width:1280px; --reading-width:740px;
+  --ease-out:cubic-bezier(0.22,1,0.36,1); --transition-fast:180ms ease-out;
+  --transition-mid:320ms cubic-bezier(0.22,1,0.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Vazirmatn',sans-serif;background:var(--bg-level1);color:var(--text-body);line-height:1.9;letter-spacing:0;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Vazirmatn',sans-serif;font-weight:700;color:var(--text-heading);line-height:1.4}
+h1{font-weight:800;font-size:2.5rem} h2{font-weight:700;font-size:1.875rem} h3{font-weight:600;font-size:1.375rem}
+a{color:inherit;text-decoration:none;transition:color var(--transition-fast)}
+img{max-width:100%;display:block}
+button,input,textarea,select{font-family:inherit;font-size:inherit;border:none;outline:none;background:none;cursor:pointer}
+.container{width:100%;max-width:var(--container-width);margin:0 auto;padding:0 var(--page-padding)}
+::selection{background:var(--accent-gold);color:var(--primary)}
+.skip-link{position:absolute;top:-100%;right:1rem;background:var(--primary);color:var(--text-on-dark);padding:.75rem 1.5rem;border-radius:0 0 var(--radius-btn) var(--radius-btn);z-index:9999;font-weight:500;transition:top .2s}
+.skip-link:focus{top:0}
+.reading-progress{position:fixed;top:0;right:0;width:0%;height:3px;background:var(--accent-gold);z-index:1001;transition:width 80ms linear}
+/* Header */
+.site-header{background:rgba(250,249,246,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-light);position:sticky;top:0;z-index:1000;height:76px;display:flex;align-items:center}
+.header-inner{display:flex;align-items:center;justify-content:space-between;width:100%}
+.logo{font-size:1.5rem;font-weight:800;color:var(--primary);letter-spacing:-.02em;white-space:nowrap;cursor:pointer}
+.logo span{color:var(--accent-bronze)}
+.nav-main{display:flex;align-items:center;gap:2rem}
+.nav-main a{font-weight:500;font-size:.95rem;color:var(--text-body);position:relative;padding:.25rem 0}
+.nav-main a::after{content:'';position:absolute;bottom:-2px;right:0;width:0;height:1.5px;background:var(--accent-gold);transition:width 250ms var(--ease-out)}
+.nav-main a:hover::after,.nav-main a.active::after{width:100%}
+.nav-main a:hover,.nav-main a.active{color:var(--primary)}
+.header-actions{display:flex;align-items:center;gap:1.25rem}
+.icon-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--text-body);transition:background var(--transition-fast),color var(--transition-fast)}
+.icon-btn:hover{background:var(--bg-level3);color:var(--primary)}
+.icon-btn svg{width:22px;height:22px;stroke-width:1.5}
+.btn-login{font-weight:500;font-size:.95rem;color:var(--text-body);padding:.5rem .75rem}
+.btn-login:hover{color:var(--primary)}
+.btn-primary-sm{background:var(--primary);color:var(--text-on-dark);padding:.6rem 1.5rem;border-radius:var(--radius-btn);font-weight:600;font-size:.9rem;transition:background var(--transition-fast),transform var(--transition-fast);white-space:nowrap;display:inline-block}
+.btn-primary-sm:hover{background:var(--secondary)}
+.btn-primary-sm:active{transform:scale(.98)}
+.mobile-menu-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%}
+.mobile-menu-toggle svg{width:26px;height:26px}
+/* Mobile Drawer */
+.drawer{position:fixed;inset:0;background:rgba(15,30,46,.5);backdrop-filter:blur(6px);z-index:1500;display:none}
+.drawer.open{display:block}
+.drawer-panel{position:absolute;top:0;right:0;width:min(320px,85vw);height:100%;background:var(--bg-level1);padding:24px;display:flex;flex-direction:column;gap:8px;animation:drawerIn 300ms var(--ease-out)}
+@keyframes drawerIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border-light)}
+.drawer-panel a{padding:12px 8px;border-radius:8px;font-weight:500;color:var(--text-body)}
+.drawer-panel a:hover{background:var(--bg-level3);color:var(--primary)}
+.drawer-close{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.drawer-close svg{width:22px;height:22px}
+/* Sections */
+.editorial-hero{padding:56px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:stretch}
+.hero-main-card{background:var(--bg-level2);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-card);display:flex;flex-direction:column;transition:box-shadow var(--transition-mid);position:relative;cursor:pointer}
+.hero-main-card:hover{box-shadow:var(--shadow-hover)}
+.hero-main-image{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#d4c9b8,#b8a88a);position:relative;overflow:hidden}
+.hero-main-image img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease-out)}
+.hero-main-card:hover .hero-main-image img{transform:scale(1.03)}
+.hero-main-badge{position:absolute;top:16px;right:16px;background:var(--accent-gold);color:var(--primary);font-size:.75rem;font-weight:700;padding:.3rem 1rem;border-radius:var(--radius-badge);z-index:2}
+.hero-main-content{padding:24px 28px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.hero-main-category{font-size:.8rem;font-weight:600;color:var(--accent-bronze)}
+.hero-main-title{font-size:1.75rem;font-weight:800;line-height:1.35;color:var(--text-heading)}
+.hero-main-excerpt{font-size:.95rem;color:var(--text-muted);line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero-main-meta{display:flex;align-items:center;gap:16px;font-size:.8rem;color:var(--text-muted);margin-top:auto;padding-top:8px}
+.dot{width:4px;height:4px;background:var(--border-light);border-radius:50%;display:inline-block}
+.hero-side{display:flex;flex-direction:column;gap:20px}
+.hero-side-card{background:var(--bg-level2);border-radius:var(--radius-card);padding:20px 22px;box-shadow:var(--shadow-card);transition:transform var(--transition-mid),box-shadow var(--transition-mid);display:flex;flex-direction:column;gap:6px;flex:1;cursor:pointer}
+.hero-side-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.hero-side-category{font-size:.75rem;font-weight:600;color:var(--accent-bronze)}
+.hero-side-title{font-size:1rem;font-weight:700;line-height:1.5;color:var(--text-heading)}
+.hero-side-meta{font-size:.75rem;color:var(--text-muted);margin-top:auto}
+/* Pills */
+.topic-pills{display:flex;gap:12px;overflow-x:auto;padding:40px 0 8px;scrollbar-width:none;-ms-overflow-style:none}
+.topic-pills::-webkit-scrollbar{display:none}
+.pill{padding:.5rem 1.5rem;border-radius:var(--radius-badge);background:var(--bg-level2);border:1px solid var(--border-light);color:var(--text-body);font-size:.85rem;font-weight:500;white-space:nowrap;transition:all var(--transition-fast);cursor:pointer}
+.pill:hover,.pill.active{background:var(--primary);border-color:var(--primary);color:var(--text-on-dark)}
+/* Section */
+.section{padding:var(--section-gap) 0}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+.section-title{font-size:1.6rem;font-weight:800;position:relative;padding-right:16px}
+.section-title::before{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:4px;height:28px;background:var(--accent-gold);border-radius:2px}
+.link-more{font-size:.9rem;font-weight:500;color:var(--accent-bronze);display:flex;align-items:center;gap:6px;transition:gap var(--transition-fast);cursor:pointer}
+.link-more:hover{gap:10px;color:var(--primary)}
+.link-more svg{width:16px;height:16px;stroke-width:2}
+/* Article Cards */
+.articles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.article-card{background:var(--bg-level2);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-card);transition:transform var(--transition-mid),box-shadow var(--transition-mid);display:flex;flex-direction:column;cursor:pointer}
+.article-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.article-card-image{width:100%;aspect-ratio:16/10;background:linear-gradient(135deg,#e8e0d4,#d4c9b8);position:relative;overflow:hidden}
+.article-card-image img{width:100%;height:100%;object-fit:cover;transition:transform 500ms var(--ease-out)}
+.article-card:hover .article-card-image img{transform:scale(1.04)}
+.article-card-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.article-card-category{font-size:.75rem;font-weight:600;color:var(--accent-bronze)}
+.article-card-title{font-size:1.05rem;font-weight:700;line-height:1.5;color:var(--text-heading);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.article-card-excerpt{font-size:.85rem;color:var(--text-muted);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.article-card-meta{display:flex;align-items:center;gap:10px;font-size:.75rem;color:var(--text-muted);margin-top:auto;padding-top:10px}
+.bookmark-btn{margin-right:auto;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:all var(--transition-fast);color:var(--text-muted)}
+.bookmark-btn:hover{background:var(--bg-level3);color:var(--accent-gold)}
+.bookmark-btn.active{color:var(--accent-gold)}
+.bookmark-btn svg{width:18px;height:18px;stroke-width:1.5}
+.bookmark-btn.active svg{fill:var(--accent-gold);stroke:var(--accent-gold)}
+/* News */
+.news-section{background:var(--bg-level3);padding:var(--section-gap) 0}
+.news-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.news-item{display:flex;align-items:flex-start;gap:16px;padding:18px 0;border-bottom:1px solid var(--border-light);transition:opacity var(--transition-fast);cursor:pointer}
+.news-item:hover{opacity:.8}
+.news-date{font-size:.75rem;color:var(--text-muted);white-space:nowrap;min-width:70px;font-weight:500}
+.news-title{font-size:.95rem;font-weight:600;color:var(--text-heading);line-height:1.6}
+.news-item:hover .news-title{color:var(--accent-bronze)}
+/* Split Feature */
+.split-feature{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:var(--section-gap) 0}
+.feature-card{border-radius:var(--radius-card);padding:48px 40px;color:var(--text-on-dark);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:16px;min-height:280px;transition:transform var(--transition-mid),box-shadow var(--transition-mid)}
+.feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.feature-card.services{background:var(--bg-level4)}
+.feature-card.writers{background:var(--secondary)}
+.feature-card-icon{width:48px;height:48px;border-radius:12px;background:rgba(197,160,89,.15);display:flex;align-items:center;justify-content:center;color:var(--accent-gold)}
+.feature-card-icon svg{width:24px;height:24px;stroke-width:1.5}
+.feature-card h3{color:var(--text-on-dark);font-size:1.4rem}
+.feature-card p{color:rgba(248,247,244,.75);font-size:.95rem;line-height:1.8;max-width:90%}
+.feature-card .btn-outline-light{align-self:flex-start;margin-top:auto;padding:.6rem 1.5rem;border:1px solid rgba(248,247,244,.3);border-radius:var(--radius-btn);color:var(--text-on-dark);font-weight:500;font-size:.9rem;transition:all var(--transition-fast);display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.feature-card .btn-outline-light:hover{background:rgba(197,160,89,.15);border-color:var(--accent-gold);color:var(--accent-gold)}
+.feature-card .btn-outline-light svg{width:16px;height:16px;stroke-width:2;transition:transform var(--transition-fast)}
+.feature-card .btn-outline-light:hover svg{transform:translateX(-4px)}
+/* Newsletter */
+.newsletter-box{background:var(--bg-level4);border-radius:var(--radius-card);padding:56px 48px;display:flex;align-items:center;justify-content:space-between;gap:40px;color:var(--text-on-dark);position:relative;overflow:hidden}
+.newsletter-box::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none}
+.newsletter-content{flex:1;position:relative;z-index:1}
+.newsletter-content h3{color:var(--text-on-dark);font-size:1.5rem;margin-bottom:8px}
+.newsletter-content p{color:rgba(248,247,244,.7);font-size:.95rem}
+.newsletter-form{display:flex;gap:12px;flex:1;max-width:440px;position:relative;z-index:1}
+.newsletter-form input{flex:1;padding:.9rem 1.2rem;border-radius:var(--radius-btn);background:rgba(248,247,244,.1);border:1px solid rgba(248,247,244,.2);color:var(--text-on-dark);font-size:.9rem;transition:all var(--transition-fast)}
+.newsletter-form input::placeholder{color:rgba(248,247,244,.5)}
+.newsletter-form input:focus{border-color:var(--accent-gold);background:rgba(248,247,244,.15)}
+.newsletter-form button{padding:.9rem 2rem;border-radius:var(--radius-btn);background:var(--accent-gold);color:var(--primary);font-weight:700;font-size:.9rem;transition:all var(--transition-fast);white-space:nowrap}
+.newsletter-form button:hover{background:#d4b06a}
+.newsletter-form button:active{transform:scale(.98)}
+/* Authors */
+.authors-section{padding:var(--section-gap) 0}
+.authors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.author-card{background:var(--bg-level2);border-radius:var(--radius-card);padding:28px 20px;text-align:center;box-shadow:var(--shadow-card);transition:all var(--transition-mid);cursor:pointer}
+.author-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.author-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#C5A059,#8A6623);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;color:var(--bg-level2);font-weight:700;font-size:1.5rem}
+.author-name{font-weight:700;font-size:1rem;color:var(--text-heading);margin-bottom:4px}
+.author-role{font-size:.8rem;color:var(--text-muted)}
+/* Footer */
+.site-footer{background:var(--bg-level4);color:var(--text-on-dark);padding:72px 0 0;position:relative}
+.site-footer::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:48px;padding-bottom:56px;position:relative;z-index:1}
+.footer-brand .logo{color:var(--text-on-dark);margin-bottom:16px;display:block}
+.footer-brand .logo span{color:var(--accent-gold)}
+.footer-brand p{color:rgba(248,247,244,.6);font-size:.9rem;line-height:1.8;margin-bottom:24px}
+.social-links{display:flex;gap:12px}
+.social-links a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(248,247,244,.15);display:flex;align-items:center;justify-content:center;color:rgba(248,247,244,.7);transition:all var(--transition-fast);cursor:pointer}
+.social-links a:hover{border-color:var(--accent-gold);color:var(--accent-gold);background:rgba(197,160,89,.1)}
+.social-links svg{width:18px;height:18px;stroke-width:1.5}
+.footer-col h4{color:var(--text-on-dark);font-size:1rem;margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-col ul a{color:rgba(248,247,244,.6);font-size:.9rem;cursor:pointer}
+.footer-col ul a:hover{color:var(--accent-gold)}
+.footer-newsletter p{color:rgba(248,247,244,.6);font-size:.9rem;margin-bottom:16px}
+.footer-newsletter-form{display:flex;gap:8px}
+.footer-newsletter-form input{flex:1;padding:.7rem 1rem;border-radius:var(--radius-btn);background:rgba(248,247,244,.08);border:1px solid rgba(248,247,244,.15);color:var(--text-on-dark);font-size:.85rem}
+.footer-newsletter-form input::placeholder{color:rgba(248,247,244,.4)}
+.footer-newsletter-form input:focus{border-color:var(--accent-gold)}
+.footer-newsletter-form button{padding:.7rem 1.2rem;border-radius:var(--radius-btn);background:var(--accent-gold);color:var(--primary);font-weight:700;font-size:.85rem}
+.footer-bottom{border-top:1px solid rgba(248,247,244,.1);padding:24px 0;display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:rgba(248,247,244,.5);position:relative;z-index:1}
+.footer-bottom-links{display:flex;gap:24px}
+.footer-bottom-links a{color:rgba(248,247,244,.5)}
+.footer-bottom-links a:hover{color:var(--accent-gold)}
+/* Search Modal */
+.search-modal{position:fixed;inset:0;background:rgba(15,30,46,.5);backdrop-filter:blur(8px);z-index:2000;display:none;align-items:flex-start;justify-content:center;padding:120px 24px 24px}
+.search-modal.open{display:flex}
+.search-modal-content{background:var(--bg-level1);border-radius:var(--radius-card);width:100%;max-width:640px;box-shadow:var(--shadow-hover);overflow:hidden;animation:modalIn 250ms var(--ease-out)}
+@keyframes modalIn{from{opacity:0;transform:translateY(-16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.search-input-wrapper{display:flex;align-items:center;padding:16px 24px;border-bottom:1px solid var(--border-light);gap:12px}
+.search-input-wrapper svg{width:22px;height:22px;color:var(--text-muted);flex-shrink:0}
+.search-input-wrapper input{flex:1;font-size:1.1rem;color:var(--text-heading);padding:.25rem 0}
+.search-close{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--text-muted);flex-shrink:0}
+.search-close:hover{background:var(--bg-level3)}
+.search-close svg{width:20px;height:20px}
+.search-quick-tools{padding:20px 24px;max-height:400px;overflow-y:auto}
+.search-quick-tools h4{font-size:.8rem;font-weight:600;color:var(--text-muted);margin-bottom:12px}
+.quick-tool-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--radius-btn);transition:background var(--transition-fast);cursor:pointer;text-align:right;width:100%}
+.quick-tool-item:hover{background:var(--bg-level3)}
+.quick-tool-icon{width:36px;height:36px;border-radius:8px;background:var(--bg-level3);display:flex;align-items:center;justify-content:center;color:var(--accent-bronze);flex-shrink:0}
+.quick-tool-icon svg{width:18px;height:18px}
+.quick-tool-item span{font-size:.9rem;color:var(--text-heading);font-weight:500}
+.search-result-item{padding:12px;border-radius:8px;cursor:pointer;text-align:right;width:100%;border-bottom:1px solid var(--border-light)}
+.search-result-item:hover{background:var(--bg-level3)}
+.search-result-item .r-title{font-size:.9rem;font-weight:600;color:var(--text-heading)}
+.search-result-item .r-cat{font-size:.75rem;color:var(--accent-bronze);margin-top:4px}
+.search-empty{padding:40px 24px;text-align:center;color:var(--text-muted);font-size:.9rem}
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--primary);color:var(--text-on-dark);padding:14px 28px;border-radius:var(--radius-btn);font-size:.9rem;font-weight:500;box-shadow:var(--shadow-hover);opacity:0;transition:all 400ms var(--ease-out);z-index:3000;display:flex;align-items:center;gap:10px;pointer-events:none;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast svg{width:20px;height:20px;color:var(--accent-gold);flex-shrink:0}
+/* Reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+/* Pages */
+.page-view{display:none}
+.page-view.active{display:block}
+.page-hero{padding:64px 0 32px;border-bottom:1px solid var(--border-light);margin-bottom:48px}
+.page-hero h1{font-size:2.2rem;margin-bottom:12px}
+.page-hero p{color:var(--text-muted);font-size:1rem;max-width:640px}
+.breadcrumbs{display:flex;gap:8px;font-size:.8rem;color:var(--text-muted);margin-bottom:16px;flex-wrap:wrap}
+.breadcrumbs a{color:var(--accent-bronze);cursor:pointer}
+.breadcrumbs a:hover{color:var(--primary)}
+.breadcrumbs span{color:var(--text-muted)}
+/* Article single */
+.article-single{padding:48px 0}
+.article-single .reading{max-width:var(--reading-width);margin:0 auto}
+.article-single h1{font-size:2.2rem;margin-bottom:16px}
+.article-lead{font-size:1.1rem;color:var(--text-muted);line-height:1.9;margin-bottom:24px}
+.article-meta{display:flex;align-items:center;gap:16px;font-size:.85rem;color:var(--text-muted);margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--border-light);flex-wrap:wrap}
+.article-meta .author-chip{display:flex;align-items:center;gap:8px}
+.article-meta .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#C5A059,#8A6623);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:.85rem}
+.article-featured-image{width:100%;aspect-ratio:16/9;border-radius:var(--radius-image);overflow:hidden;margin-bottom:32px;background:linear-gradient(135deg,#d4c9b8,#b8a88a)}
+.article-featured-image img{width:100%;height:100%;object-fit:cover}
+.article-body{font-size:1.125rem;line-height:2;color:var(--text-body)}
+.article-body p{margin-bottom:20px}
+.article-body h2{font-size:1.5rem;margin:32px 0 16px;padding-right:12px;border-right:3px solid var(--accent-gold)}
+.article-body h3{font-size:1.2rem;margin:24px 0 12px}
+.article-body blockquote{background:var(--bg-level3);border-right:3px solid var(--accent-gold);padding:16px 20px;border-radius:8px;margin:24px 0;font-style:italic;color:var(--text-body)}
+.article-body ul{margin:16px 24px 20px 0;padding-right:8px}
+.article-body li{margin-bottom:8px}
+.article-actions{display:flex;gap:12px;margin:32px 0;padding:20px;background:var(--bg-level2);border-radius:var(--radius-card);border:1px solid var(--border-light)}
+.action-btn{display:inline-flex;align-items:center;gap:8px;padding:.6rem 1.2rem;border-radius:var(--radius-btn);font-size:.85rem;font-weight:500;transition:all var(--transition-fast);border:1px solid var(--border-light);color:var(--text-body)}
+.action-btn:hover{background:var(--bg-level3);color:var(--primary)}
+.action-btn.primary{background:var(--primary);color:var(--text-on-dark);border-color:var(--primary)}
+.action-btn.primary:hover{background:var(--secondary)}
+.action-btn svg{width:16px;height:16px;stroke-width:1.8}
+.article-tags{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.tag{padding:.3rem 1rem;background:var(--bg-level3);border-radius:var(--radius-badge);font-size:.8rem;color:var(--text-muted);cursor:pointer}
+.tag:hover{background:var(--bg-level2);color:var(--accent-bronze)}
+.related{margin-top:48px;padding-top:32px;border-top:1px solid var(--border-light)}
+/* Cards Grid utility */
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cards-2{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+/* Services */
+.service-card{background:var(--bg-level2);border-radius:var(--radius-card);padding:32px;box-shadow:var(--shadow-card);transition:all var(--transition-mid);border:1px solid transparent}
+.service-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--border-light)}
+.service-card .icon{width:52px;height:52px;border-radius:12px;background:rgba(197,160,89,.15);color:var(--accent-bronze);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.service-card .icon svg{width:26px;height:26px;stroke-width:1.5}
+.service-card h3{margin-bottom:8px}
+.service-card p{color:var(--text-muted);font-size:.9rem;margin-bottom:16px}
+.service-card .price{font-weight:700;color:var(--primary);font-size:1rem;margin-bottom:16px}
+/* Forms */
+.form-field{margin-bottom:16px}
+.form-field label{display:block;font-size:.85rem;font-weight:600;color:var(--text-body);margin-bottom:6px}
+.form-field input,.form-field textarea,.form-field select{width:100%;padding:.8rem 1rem;border-radius:var(--radius-btn);border:1px solid var(--border-light);background:var(--bg-level2);font-size:.9rem;color:var(--text-heading);transition:border-color var(--transition-fast)}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--accent-gold)}
+.form-field textarea{min-height:120px;resize:vertical}
+.form-error{color:var(--error-text);font-size:.8rem;margin-top:4px;display:none}
+.form-field.invalid input,.form-field.invalid textarea{border-color:var(--error-text)}
+.form-field.invalid .form-error{display:block}
+.btn-submit{background:var(--primary);color:var(--text-on-dark);padding:.9rem 2rem;border-radius:var(--radius-btn);font-weight:600;font-size:.95rem;transition:all var(--transition-fast);cursor:pointer}
+.btn-submit:hover{background:var(--secondary)}
+.btn-submit:active{transform:scale(.98)}
+.form-note{font-size:.8rem;color:var(--text-muted);margin-top:12px}
+/* FAQ */
+.faq-item{background:var(--bg-level2);border:1px solid var(--border-light);border-radius:var(--radius-card);margin-bottom:12px;overflow:hidden}
+.faq-q{padding:18px 22px;font-weight:600;color:var(--text-heading);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q svg{width:20px;height:20px;transition:transform var(--transition-fast);flex-shrink:0;color:var(--accent-bronze)}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{padding:0 22px 18px;color:var(--text-muted);font-size:.9rem;display:none;line-height:1.8}
+.faq-item.open .faq-a{display:block}
+/* 404 */
+.not-found{padding:120px 0;text-align:center;max-width:600px;margin:0 auto}
+.not-found .code{font-size:6rem;font-weight:800;color:var(--accent-gold);line-height:1;margin-bottom:16px}
+.not-found h1{margin-bottom:16px}
+.not-found p{color:var(--text-muted);margin-bottom:32px}
+.not-found-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* Filter bar */
+.filter-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px;padding:16px;background:var(--bg-level2);border-radius:var(--radius-card);border:1px solid var(--border-light)}
+.filter-bar select{padding:.5rem 1rem;border-radius:8px;border:1px solid var(--border-light);background:var(--bg-level1);font-size:.85rem;color:var(--text-body)}
+/* Dashboard */
+.dash-tabs{display:flex;gap:8px;margin-bottom:24px;border-bottom:1px solid var(--border-light);padding-bottom:8px;flex-wrap:wrap}
+.dash-tab{padding:.5rem 1.2rem;border-radius:8px;font-size:.9rem;font-weight:500;cursor:pointer;color:var(--text-muted)}
+.dash-tab.active{background:var(--primary);color:var(--text-on-dark)}
+.dash-panel{display:none}
+.dash-panel.active{display:block}
+.dash-item{background:var(--bg-level2);padding:16px 20px;border-radius:var(--radius-card);border:1px solid var(--border-light);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.dash-item .status{font-size:.75rem;font-weight:600;padding:.25rem .75rem;border-radius:var(--radius-badge)}
+.status.published{background:var(--success-bg);color:var(--success-text)}
+.status.review{background:var(--warning-bg);color:var(--warning-text)}
+.status.received{background:var(--info-bg);color:var(--info-text)}
+/* Studio tools */
+.tool-card{background:var(--bg-level2);border-radius:var(--radius-card);padding:28px;border:1px solid var(--border-light);margin-bottom:20px}
+.tool-card h3{margin-bottom:12px}
+.tool-card .result{margin-top:16px;padding:16px;background:var(--bg-level3);border-radius:8px;font-size:.9rem;color:var(--text-body);display:none}
+.tool-card .result.show{display:block}
+/* Focus Mode btn */
+.focus-btn{display:inline-flex;align-items:center;gap:8px;padding:.5rem 1rem;background:var(--bg-level2);border:1px solid var(--border-light);border-radius:var(--radius-btn);font-size:.8rem;font-weight:500;color:var(--text-body);cursor:pointer;transition:all var(--transition-fast)}
+.focus-btn:hover{background:var(--bg-level3);color:var(--primary)}
+.focus-btn svg{width:16px;height:16px}
+body.focus-mode .site-header,body.focus-mode .site-footer,body.focus-mode .related,body.focus-mode .breadcrumbs{display:none!important}
+body.focus-mode .article-single{padding-top:24px}
+/* Responsive */
+@media (max-width:1024px){
+  :root{--section-gap:64px;--page-padding:24px}
+  .hero-grid{grid-template-columns:1fr}
+  .articles-grid,.cards-3{grid-template-columns:repeat(2,1fr)}
+  .authors-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr);gap:32px}
+  .newsletter-box{flex-direction:column;text-align:center;padding:40px 32px}
+  .newsletter-form{max-width:100%;width:100%}
+  .split-feature,.cards-2{grid-template-columns:1fr}
+  .hero-main-title{font-size:1.5rem}
+  .article-single h1,.page-hero h1{font-size:1.75rem}
+}
+@media (max-width:768px){
+  :root{--section-gap:48px;--page-padding:16px}
+  h1{font-size:1.75rem} h2{font-size:1.375rem} h3{font-size:1.125rem}
+  .site-header{height:60px}
+  .nav-main,.header-actions .btn-login,.header-actions .btn-primary-sm{display:none}
+  .mobile-menu-toggle{display:flex}
+  .hero-main-title{font-size:1.2rem}
+  .hero-main-content{padding:18px 20px 22px}
+  .articles-grid,.cards-3,.cards-2{grid-template-columns:1fr}
+  .news-list{grid-template-columns:1fr}
+  .authors-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+  .footer-bottom-links{flex-wrap:wrap;justify-content:center;gap:16px}
+  .newsletter-form{flex-direction:column}
+  .search-modal{padding:80px 16px 16px}
+  .section-header{flex-direction:column;align-items:flex-start;gap:12px}
+  .feature-card{padding:32px 24px}
+  .newsletter-box{padding:32px 24px}
+  .filter-bar{flex-direction:column}
+  .filter-bar select{width:100%}
+}
+:focus-visible{outline:2px solid var(--accent-gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">پرش به محتوای اصلی</a>
+<div class="reading-progress" id="readingProgress"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" data-link="/">رسانه<span>لوکس</span></a>
+    <nav class="nav-main" aria-label="ناوبری اصلی">
+      <a data-link="/articles">مقالات</a>
+      <a data-link="/news">اخبار</a>
+      <a data-link="/services">خدمات</a>
+      <a data-link="/studio">استودیو</a>
+      <a data-link="/about">درباره ما</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="جستجو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <a class="btn-login" data-link="/auth">ورود</a>
+      <a class="btn-primary-sm" data-link="/write-for-us">نویسنده شوید</a>
+      <button class="mobile-menu-toggle icon-btn" id="drawerOpen" aria-label="منو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Drawer -->
+<div class="drawer" id="drawer">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <a class="logo" data-link="/">رسانه<span>لوکس</span></a>
+      <button class="drawer-close" id="drawerClose" aria-label="بستن">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <a data-link="/articles">مقالات</a>
+    <a data-link="/news">اخبار</a>
+    <a data-link="/services">خدمات</a>
+    <a data-link="/studio">استودیو</a>
+    <a data-link="/write-for-us">همکاری و نویسندگی</a>
+    <a data-link="/about">درباره ما</a>
+    <a data-link="/contact">تماس با ما</a>
+    <a data-link="/auth">ورود / ثبت‌نام</a>
+  </div>
+</div>
+
+<main id="main-content">
+
+  <!-- ========== HOME ========== -->
+  <section class="page-view active" data-view="/">
+    <div class="editorial-hero reveal">
+      <div class="container">
+        <div class="hero-grid">
+          <article class="hero-main-card" data-article="0">
+            <div class="hero-main-image">
+              <span class="hero-main-badge">مقاله برگزیده سردبیر</span>
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='%23d4c9b8'/%3E%3Ctext x='400' y='240' font-family='sans-serif' font-size='20' fill='%230F1E2E' text-anchor='middle' opacity='0.5'%3Eتصویر شاخص مقاله%3C/text%3E%3C/svg%3E" alt="مقاله شاخص">
+            </div>
+            <div class="hero-main-content">
+              <span class="hero-main-category">آموزش وبلاگ‌نویسی</span>
+              <h2 class="hero-main-title">چگونه یک وبلاگ حرفه‌ای با هویت بصری لوکس راه‌اندازی کنیم؟</h2>
+              <p class="hero-main-excerpt">راهنمای جامع از انتخاب پالت رنگی و تایپوگرافی فارسی تا طراحی تجربه کاربری آرام برای خوانندگان وفادار.</p>
+              <div class="hero-main-meta">
+                <span>زهرا کریمی</span><span class="dot"></span><span>۱۲ خرداد ۱۴۰۴</span><span class="dot"></span><span>۱۲ دقیقه مطالعه</span>
+              </div>
+            </div>
+          </article>
+          <div class="hero-side">
+            <article class="hero-side-card" data-article="3">
+              <span class="hero-side-category">خبر فوری</span>
+              <h3 class="hero-side-title">افزایش ۴۰ درصدی ترافیک وبلاگ‌های فارسی در بهار ۱۴۰۴</h3>
+              <span class="hero-side-meta">۲ ساعت پیش</span>
+            </article>
+            <article class="hero-side-card" data-article="1">
+              <span class="hero-side-category">تحلیل</span>
+              <h3 class="hero-side-title">چرا خوانندگان ایرانی به محتوای عمیق‌تر روی آورده‌اند؟</h3>
+              <span class="hero-side-meta">۵ ساعت پیش</span>
+            </article>
+            <article class="hero-side-card" data-article="2">
+              <span class="hero-side-category">آموزش</span>
+              <h3 class="hero-side-title">۵ اشتباه رایج در نوشتن تیتر که نرخ کلیک را کاهش می‌دهد</h3>
+              <span class="hero-side-meta">دیروز</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container reveal">
+      <div class="topic-pills" role="tablist">
+        <button class="pill active" data-filter="همه">همه</button>
+        <button class="pill" data-filter="آموزش">آموزش</button>
+        <button class="pill" data-filter="خبر">خبر</button>
+        <button class="pill" data-filter="وبلاگ‌نویسی">وبلاگ‌نویسی</button>
+        <button class="pill" data-filter="تکنولوژی">تکنولوژی</button>
+        <button class="pill" data-filter="سئو">سئو</button>
+        <button class="pill" data-filter="طراحی">طراحی</button>
+      </div>
+    </div>
+
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">جدیدترین مقالات</h2>
+          <a class="link-more" data-link="/articles">مشاهده همه
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </a>
+        </div>
+        <div class="articles-grid" id="homeArticles"></div>
+      </div>
+    </section>
+
+    <section class="news-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">اخبار کوتاه</h2>
+          <a class="link-more" data-link="/news">همه اخبار
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </a>
+        </div>
+        <div class="news-list" id="homeNews"></div>
+      </div>
+    </section>
+
+    <div class="container reveal">
+      <div class="split-feature">
+        <div class="feature-card services">
+          <div class="feature-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          </div>
+          <h3>خدمات رشد وبلاگ</h3>
+          <p>از راه‌اندازی وبلاگ تا استراتژی محتوا، ویراستاری و سئو؛ تیم تحریریه در کنار شماست.</p>
+          <a class="btn-outline-light" data-link="/services">مشاهده خدمات
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </a>
+        </div>
+        <div class="feature-card writers">
+          <div class="feature-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <h3>نویسنده ما شوید</h3>
+          <p>ایده‌ها و مقالات خود را منتشر کنید، دیده شوید و به جامعه وبلاگ‌نویسان حرفه‌ای بپیوندید.</p>
+          <a class="btn-outline-light" data-link="/write-for-us">ارسال مقاله
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container reveal">
+      <div class="newsletter-box">
+        <div class="newsletter-content">
+          <h3>عضویت در خبرنامه هفتگی</h3>
+          <p>بهترین مقالات و اخبار تحریریه را هر هفته در ایمیل خود دریافت کنید.</p>
+        </div>
+        <form class="newsletter-form" data-newsletter>
+          <input type="email" placeholder="نشانی ایمیل شما" aria-label="ایمیل" required>
+          <button type="submit">عضویت</button>
+        </form>
+      </div>
+    </div>
+
+    <section class="authors-section reveal">
+      <div class="container">
+        <div class="section-header"><h2 class="section-title">نویسندگان برگزیده</h2></div>
+        <div class="authors-grid">
+          <div class="author-card" data-link="/author/zahra"><div class="author-avatar">ز</div><div class="author-name">زهرا کریمی</div><div class="author-role">نویسنده ارشد وبلاگ‌نویسی</div></div>
+          <div class="author-card" data-link="/author/ali"><div class="author-avatar">ع</div><div class="author-name">علی رضایی</div><div class="author-role">تحلیل‌گر تکنولوژی</div></div>
+          <div class="author-card" data-link="/author/maryam"><div class="author-avatar">م</div><div class="author-name">مریم حسینی</div><div class="author-role">متخصص سئو محتوا</div></div>
+          <div class="author-card" data-link="/author/reza"><div class="author-avatar">ر</div><div class="author-name">رضا احمدی</div><div class="author-role">طراح تجربه کاربری</div></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ========== ARTICLES ========== -->
+  <section class="page-view" data-view="/articles">
+    <div class="container">
+      <div class="page-hero">
+        <div class="breadcrumbs"><a data-link="/">خانه</a><span>/</span><span>مقالات</span></div>
+        <h1>مقالات و آموزش‌ها</h1>
+        <p>آرشیو کامل مقالات آموزشی، تحلیلی و راهنماهای کاربردی برای وبلاگ‌نویسان و علاقه‌مندان.</p>
+      </div>
+      <div class="filter-bar">
+        <select id="filterCategory" aria-label="دسته‌بندی">
+          <option value="">همه دسته‌ها</option>
+          <option>آموزش</option><option>خبر</option><option>وبلاگ‌نویسی</option>
+          <option>تکنولوژی</option><option>سئو</option><option>طراحی</option>
+        </select>
+        <select id="filterSort" aria-label="مرتب‌سازی">
+          <option value="newest">جدیدترین</option>
+          <option value="shortest">کوتاه‌ترین مطالعه</option>
+          <option value="longest">بلندترین مطالعه</option>
+        </select>
+        <input type="search" id="filterSearch" placeholder="جستجو در مقالات..." aria-label="جستجو" style="flex:1;min-width:200px;padding:.5rem 1rem;border-radius:8px;border:1px solid var(--border-light);background:var(--bg-level1);font-size:.85rem">
+      </div>
+      <div class="articles-grid" id="allArticles"></div>
+      <div style="height:64px"></div>
+    </div>
+  </section>
+
+  <!-- ========== NEWS ========== -->
+  <section class="page-view" data-view="/news">
+    <div class="container">
+      <div class="page-hero">
+        <div class="breadcrumbs"><a data-link="/">خانه</a><span>/</span><span>اخبار</span></div>
+        <h1>اخبار و تازه‌ها</h1>
+        <p>سریع‌ترین و دقیق‌ترین اخبار دنیای وب، تکنولوژی و وبلاگ‌نویسی فارسی.</p>
+      </div>
+      <div class="news-section" style="background:transparent;padding:0">
+        <div class="news-list" id="allNews" style="grid-template-columns:1fr"></div>
+      </div>
+      <div style="height:64px"></div>
+    </div>
+  </section>
+
+  <!-- ========== ARTICLE SINGLE ========== -->
+  <section class="page-view" data-view="/article">
+    <div class="container article-single">
+      <div class="reading" id="articleContent"></div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section class="page-view" data-view="/services">
+    <div class="container">
+      <div class="page-hero">
+        <div class="breadcrumbs"><a data-link="/">خانه</a><span>/</span><span>خدمات</span></div>
+        <h1>خدمات تخصصی وبلاگ‌نویسی</h1>
+        <p>از راه‌اندازی تا رشد؛ همراه شما در مسیر ساخت یک رسانه معتبر.</p>
+      </div>
+      <div class="cards-2" style="margin-bottom:64px">
+        <div class="service-card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div><h3>راه‌اندازی وبلاگ</h3><p>طراحی و پیاده‌سازی وبلاگ با هویت بصری اختصاصی و بهینه برای موبایل.</p><div class="price">از ۴.۵ میلیون تومان</div><button class="btn-submit" data-link="/contact">درخواست مشاوره</button></div>
+        <div class="service-card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg></div><h3>استراتژی محتوا</h3><p>تقویم تحریریه، تحلیل مخاطب و برنامه رشد پایدار ترافیک ارگانیک.</p><div class="price">از ۳ میلیون تومان</div><button class="btn-submit" data-link="/contact">درخواست مشاوره</button></div>
+        <div class="service-card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><h3>سئو و ویراستاری</h3><p>بهینه‌سازی محتوای موجود، ویرایش تخصصی و افزایش رتبه در نتایج گوگل.</p><div class="price">از ۲ میلیون تومان</div><button class="btn-submit" data-link="/contact">درخواست مشاوره</button></div>
+        <div class="service-card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3>رپورتاژ تحریریه‌ای</h3><p>انتشار محتوای باکیفیت در رسانه‌های معتبر با رعایت استانداردهای تحریریه.</p><div class="price">از ۱.۵ میلیون تومان</div><button class="btn-submit" data-link="/contact">درخواست مشاوره</button></div>
+      </div>
+      <h2 class="section-title" style="margin-bottom:24px">سوالات متداول</h2>
+      <div class="faq-item"><div class="faq-q">زمان تحویل خدمات چقدر است؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="faq-a">بسته به نوع خدمت، بین ۳ تا ۲۱ روز کاری. زمان دقیق پس از جلسه مشاوره اولیه اعلام می‌شود.</div></div>
+      <div class="faq-item"><div class="faq-q">آیا نمونه‌کار وجود دارد؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="faq-a">بله، در جلسه مشاوره نمونه‌کارهای مرتبط با حوزه شما ارائه می‌شود.</div></div>
+      <div class="faq-item"><div class="faq-q">امکان پرداخت مرحله‌ای هست؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="faq-a">بله، برای پروژه‌های بزرگ پرداخت در ۲ یا ۳ مرحله انجام می‌شود.</div></div>
+      <div style="height:64px"></div>
+    </div>
+  </section>
+
+  <!-- ========== WRITE FOR US ========== -->
+  <section class="page-view" data-view="/write-for-us">
+    <div class="container">
+      <div class="page-hero">
+        <div class="breadcrumbs"><a data-link="/">خانه</a><span>/</span><span>همکاری</span></div>
+        <h1>همکاری و نویسندگی</h1>
+        <p>اگر صدای تازه‌ای دارید، اینجا جای شماست. ایده یا مقاله خود را برای ما بفرستید.</p>
+      </div>
+      <div class="cards-2" style="margin-bottom:48px">
+        <div class="service-card"><h3>چرا با ما بنویسید؟</h3><p>دیده شدن در یک رسانه معتبر، پروفایل نویسنده اختصاصی، بازخورد تخصصی تحریریه و امکان دریافت حق‌التحریر.</p></div>
+        <div class="service-card"><h3>استانداردهای تحریریه</h3><p>محتوای اصیل و بدون کپی، حداقل ۸۰۰ کلمه، منابع معتبر، رعایت اصول سئو و خوانایی فارسی.</p></div>
+      </div>
+      <div style="max-width:640px;margin:0 auto;background:var(--bg-level2);padding:32px;border-radius:var(--radius-card);border:1px solid var(--border-light)">
+        <h3 style="margin-bottom:20px">ارسال پیشنهاد مقاله</h3>
+        <form id="writeForm" novalidate>
+          <div class="form-field"><label for="wName">نام و نام خانوادگی</label><input id="wName" type="text" required><div class="form-error">لطفاً نام خود را وارد کنید.</div></div>
+          <div class="form-field"><label for="wEmail">ایمیل</label><input id="wEmail" type="email" required><div class="form-error">لطفاً ایمیل معتبر وارد کنید.</div></div>
+          <div class="form-field"><label for="wTopic">موضوع پیشنهادی</label><input id="wTopic" type="text" required><div class="form-error">لطفاً موضوع را وارد کنید.</div></div>
+          <div class="form-field"><label for="wSample">لینک نمونه‌کار (اختیاری)</label><input id="wSample" type="url"></div>
+          <button type="submit" class="btn-submit">ارسال پیشنهاد</button>
+          <p class="form-note">زمان پاسخ‌گویی تحریریه: حداکثر ۳ روز کاری.</p>
+        </form>
+      </div>
+      <div style="height:64px"></div>
+    </div>
+  </section>
+
+  <!-- ========== STUDIO ========== -->
+  <section class="page-view" data-view="/studio">
+    <div class="container">
+      <div class="page-hero">
+        <div class="breadcrumbs"><a data-link="/">خانه</a><span>/</span><span>استودیو</span></div>
+        <h1>استودیو و اتاق ابزار نویسندگان</h1>
+        <p>ابزارهای رایگان و کاربردی بدون نیاز به ثبت‌نام — همین حالا امتحان کنید.</p>
+      </div>
+      <div class="tool-card">
+        <h3>⏱ محاسبه‌گر زمان مطالعه</h3>
+        <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:12px">متن خود را وارد کنید تا زمان تقریبی مطالعه محاسبه شود.</p>
+        <textarea id="readCalcInput" placeholder="متن مقاله خود را اینجا بچسبانید..." style="width:100%;min-height:100px;padding:.8rem;border-radius:8px;border:1px solid var(--border-light);font-family:inherit;font-size:.9rem"></textarea>
+        <button class="btn-submit" style="margin-top:12px" id="readCalcBtn">محاسبه</button>
+        <div class="result" id="readCalcResult"></div>
+      </div>
+      <div class="tool-card">
+        <h3>✅ چک‌لیست سئو و خوانایی</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;margin:16px 0">
+          <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox"> تیتر اصلی شامل کلمه کلیدی است</label>
+          <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox"> متا دیسکریپشن بین ۱۴۵ تا ۱۵۵ کاراکتر</label>
+          <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox"> تصاویر دارای Alt هستند</label>
+          <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox"> حداقل ۳ لینک داخلی وجود دارد</label>
+          <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox"> ساختار H2/H3 استاندارد است</label>
+        </div>
+        <button class="btn-submit" id="checklistBtn">بررسی چک‌لیست</button>
+        <div class="result" id="checklistResult"></div>
+      </div>
+      <div style="height:64px"></div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="page-view" data-view="/about">
+    <div class="container">
+      <div class="page-hero">
+        <div class="breadcrumbs"><a data-link="/">خانه</a><span>/</span><span>درباره ما</span></div>
+        <h1>درباره رسانه لوکس</h1>
+        <p>ما یک رسانه مستقل و تحریریه‌محور هستیم که به خواندن عمیق و نوشتن باکیفیت باور داریم.</p>
+      </div>
+      <div style="max-width:740px;margin:0 auto;font-size:1.05rem;line-height:2;color:var(--text-body)">
+        <p>رسانه لوکس از سال ۱۴۰۰ با هدف ایجاد فضایی آرام و معتبر برای خوانندگان فارسی‌زبان شروع به کار کرد. ما معتقدیم محتوای خوب نباید در میان تبلیغات و پاپ‌آپ‌ها گم شود.</p>
+        <h2 style="margin:32px 0 12px;font-size:1.4rem">ارزش‌های تحریریه</h2>
+        <ul style="margin-right:20px;margin-bottom:24px">
+          <li>صحت خبر و منابع معتبر</li>
+          <li>عمق آموزش و کاربردی بودن</li>
+          <li>استقلال تحریریه از تبلیغات</li>
+          <li>احترام به وقت و تمرکز خواننده</li>
+        </ul>
+        <h2 style="margin:32px 0 12px;font-size:1.4rem">تیم تحریریه</h2>
+        <p>تیمی از نویسندگان، ویراستاران و متخصصان سئو که هر روز برای تولید محتوای باکیفیت تلاش می‌کنند.</p>
+        <div style="margin-top:32px;text-align:center">
+          <a class="btn-submit" data-link="/write-for-us" style="display:inline-block">همکاری با ما</a>
+        </div>
+      </div>
+      <div style="height:64px"></div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="page-view" data-view="/contact">
+    <div class="container">
+      <div class="page-hero">
+        <div class="breadcrumbs"><a data-link="/">خانه</a><span>/</span><span>تماس با ما</span></div>
+        <h1>تماس با ما</h1>
+        <p>موضوع پیام خود را انتخاب کنید تا سریع‌تر به فرد مناسب برسد.</p>
+      </div>
+      <div style="max-width:640px;margin:0 auto;background:var(--bg-level2);padding:32px;border-radius:var(--radius-card);border:1px solid var(--border-light)">
+        <form id="contactForm" novalidate>
+          <div class="form-field"><label for="cName">نام</label><input id="cName" type="text" required><div class="form-error">لطفاً نام خود را وارد کنید.</div></div>
+          <div class="form-field"><label for="cEmail">ایمیل</label><input id="cEmail" type="email" required><div class="form-error">ایمیل معتبر وارد کنید.</div></div>
+          <div class="form-field"><label for="cSubject">موضوع</label>
+            <select id="cSubject" required>
+              <option value="">انتخاب کنید...</option>
+              <option>تحریریه</option><option>تبلیغات</option><option>پشتیبانی</option><option>سایر</option>
+            </select>
+            <div class="form-error">لطفاً موضوع را انتخاب کنید.</div>
+          </div>
+          <div class="form-field"><label for="cMessage">پیام</label><textarea id="cMessage" required></textarea><div class="form-error">لطفاً پیام خود را بنویسید.</div></div>
+          <button type="submit" class="btn-submit">ارسال پیام</button>
+          <p class="form-note">زمان پاسخ‌گویی: حداکثر ۲ روز کاری.</p>
+        </form>
+      </div>
+      <div style="height:64px"></div>
+    </div>
+  </section>
+
+  <!-- ========== AUTH ========== -->
+  <section class="page-view" data-view="/auth">
+    <div class="container">
+      <div class="page-hero">
+        <div class="breadcrumbs"><a data-link="/">خانه</a><span>/</span><span>ورود</span></div>
+        <h1>ورود / ثبت‌نام</h1>
+        <p>با ایمیل خود وارد شوید — بدون رمز، با لینک یک‌بارمصرف.</p>
+      </div>
+      <div style="max-width:440px;margin:0 auto;background:var(--bg-level2);padding:32px;border-radius:var(--radius-card);border:1px solid var(--border-light)">
+        <form id="authForm" novalidate>
+          <div class="form-field"><label for="aEmail">ایمیل</label><input id="aEmail" type="email" required><div class="form-error">ایمیل معتبر وارد کنید.</div></div>
+          <button type="submit" class="btn-submit" style="width:100%">ارسال لینک ورود</button>
+          <p class="form-note">با ورود، قوانین و حریم خصوصی را می‌پذیرید.</p>
+        </form>
+      </div>
+      <div style="height:64px"></div>
+    </div>
+  </section>
+
+  <!-- ========== DASHBOARD ========== -->
+  <section class="page-view" data-view="/dashboard">
+    <div class="container">
+      <div class="page-hero">
+        <div class="breadcrumbs"><a data-link="/">خانه</a><span>/</span><span>پنل کاربری</span></div>
+        <h1>پنل کاربری</h1>
+        <p>مقالات ذخیره‌شده، پیش‌نویس‌ها و پروفایل شما.</p>
+      </div>
+      <div class="dash-tabs">
+        <button class="dash-tab active" data-tab="saved">ذخیره‌شده‌ها</button>
+        <button class="dash-tab" data-tab="drafts">پیش‌نویس‌ها</button>
+        <button class="dash-tab" data-tab="profile">پروفایل</button>
+      </div>
+      <div class="dash-panel active" data-panel="saved" id="dashSaved"></div>
+      <div class="dash-panel" data-panel="drafts">
+        <div class="dash-item"><div><strong>راهنمای سئو برای مبتدیان</strong><div style="font-size:.8rem;color:var(--text-muted)">آخرین ویرایش: ۲ روز پیش</div></div><span class="status review">در حال بررسی</span></div>
+        <div class="dash-item"><div><strong>۱۰ ابزار ضروری وبلاگ‌نویسی</strong><div style="font-size:.8rem;color:var(--text-muted)">آخرین ویرایش: ۵ روز پیش</div></div><span class="status received">دریافت‌شده</span></div>
+        <div class="dash-item"><div><strong>چگونه تیتر جذاب بنویسیم</strong><div style="font-size:.8rem;color:var(--text-muted)">منتشرشده: ۱۴ خرداد</div></div><span class="status published">منتشرشده</span></div>
+      </div>
+      <div class="dash-panel" data-panel="profile">
+        <div class="dash-item"><div><strong>نام:</strong> کاربر مهمان</div></div>
+        <div class="dash-item"><div><strong>ایمیل:</strong> guest@example.com</div></div>
+        <button class="btn-submit" data-link="/auth">ویرایش پروفایل</button>
+      </div>
+      <div style="height:64px"></div>
+    </div>
+  </section>
+
+  <!-- ========== 404 ========== -->
+  <section class="page-view" data-view="/404">
+    <div class="container">
+      <div class="not-found">
+        <div class="code">۴۰۴</div>
+        <h1>صفحه‌ای که دنبالش بودید اینجا نیست</h1>
+        <p>احتمالاً نشانی آن تغییر کرده یا به آرشیو منتقل شده است. نگران نباشید — از اینجا ادامه دهید.</p>
+        <div style="max-width:400px;margin:0 auto 24px">
+          <input type="search" id="notFoundSearch" placeholder="جستجو در سایت..." style="width:100%;padding:.8rem 1rem;border-radius:var(--radius-btn);border:1px solid var(--border-light);background:var(--bg-level2);font-size:.9rem">
+        </div>
+        <div class="not-found-actions">
+          <button class="btn-submit" onclick="history.back()">بازگشت به صفحه قبل</button>
+          <a class="btn-submit" data-link="/" style="background:var(--bg-level2);color:var(--primary);border:1px solid var(--border-light)">صفحه اصلی</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" data-link="/">رسانه<span>لوکس</span></a>
+        <p>رسانه‌ای مدرن و باوقار برای خواندن عمیق، آموزش کاربردی و به‌روزترین اخبار دنیای وبلاگ‌نویسی فارسی.</p>
+        <div class="social-links">
+          <a href="#" aria-label="تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5 2 10.5l7 3 3 7 9.5-17Z"/><path d="m9 13.5 3-3"/></svg></a>
+          <a href="#" aria-label="لینکدین"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>دسته‌بندی‌ها</h4><ul><li><a data-link="/articles">آموزش وبلاگ‌نویسی</a></li><li><a data-link="/news">اخبار تکنولوژی</a></li><li><a data-link="/articles">سئو و محتوا</a></li><li><a data-link="/articles">طراحی و تجربه کاربری</a></li></ul></div>
+      <div class="footer-col"><h4>لینک‌های سریع</h4><ul><li><a data-link="/services">خدمات</a></li><li><a data-link="/write-for-us">همکاری با ما</a></li><li><a data-link="/studio">استودیو</a></li><li><a data-link="/contact">تماس با ما</a></li></ul></div>
+      <div class="footer-col footer-newsletter">
+        <h4>خبرنامه</h4>
+        <p>عضویت برای دریافت آخرین مقالات و اخبار.</p>
+        <form class="footer-newsletter-form" data-newsletter>
+          <input type="email" placeholder="ایمیل شما" aria-label="ایمیل">
+          <button type="submit">عضویت</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ۱۴۰۴ رسانه لوکس. تمامی حقوق محفوظ است.</span>
+      <div class="footer-bottom-links"><a data-link="/about">حریم خصوصی</a><a data-link="/about">قوانین</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Search Modal -->
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="جستجو">
+  <div class="search-modal-content">
+    <div class="search-input-wrapper">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="searchInput" placeholder="جستجو در مقالات، اخبار و ابزارها..." aria-label="جستجو">
+      <button class="search-close" id="searchClose" aria-label="بستن">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="search-quick-tools" id="searchResults">
+      <h4>ابزارهای سریع استودیو</h4>
+      <button class="quick-tool-item" data-link="/studio"><div class="quick-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><span>چک‌لیست سئو و خوانایی</span></button>
+      <button class="quick-tool-item" data-link="/studio"><div class="quick-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><span>محاسبه‌گر زمان مطالعه</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+  <span id="toastMessage">عملیات انجام شد.</span>
+</div>
+
+<script>
+/* ============ داده‌ها ============ */
+const articles = [
+  {id:0,slug:'luxury-blog-uiux',title:'چگونه یک وبلاگ حرفه‌ای با هویت بصری لوکس راه‌اندازی کنیم؟',excerpt:'راهنمای جامع از انتخاب پالت رنگی و تایپوگرافی فارسی تا طراحی تجربه کاربری آرام.',category:'وبلاگ‌نویسی',author:'زهرا کریمی',date:'۱۲ خرداد ۱۴۰۴',readTime:'۱۲ دقیقه',minutes:12},
+  {id:1,slug:'persian-font-guide',title:'راهنمای کامل انتخاب فونت فارسی برای وبلاگ حرفه‌ای',excerpt:'چگونه تایپوگرافی مناسب می‌تواند تجربه خواندن را متحول کند.',category:'طراحی',author:'مریم حسینی',date:'۱۲ خرداد ۱۴۰۴',readTime:'۸ دقیقه',minutes:8},
+  {id:2,slug:'content-strategy-1404',title:'استراتژی محتوا برای وبلاگ‌های فارسی در سال ۱۴۰۴',excerpt:'از تحلیل مخاطب تا تقویم تحریریه؛ گام‌های عملی برای رشد پایدار.',category:'وبلاگ‌نویسی',author:'زهرا کریمی',date:'۱۱ خرداد ۱۴۰۴',readTime:'۱۵ دقیقه',minutes:15},
+  {id:3,slug:'reading-time',title:'چگونه زمان مطالعه مقاله را بهینه محاسبه کنیم؟',excerpt:'الگوریتم ساده اما دقیق برای تخمین زمان خواندن متن فارسی.',category:'آموزش',author:'علی رضایی',date:'۱۰ خرداد ۱۴۰۴',readTime:'۶ دقیقه',minutes:6},
+  {id:4,slug:'ai-future-content',title:'تأثیر هوش مصنوعی بر آینده تولید محتوای فارسی',excerpt:'بررسی فرصت‌ها و چالش‌های استفاده از ابزارهای هوشمند در نگارش.',category:'تکنولوژی',author:'رضا احمدی',date:'۹ خرداد ۱۴۰۴',readTime:'۱۰ دقیقه',minutes:10},
+  {id:5,slug:'ui-design-luxury',title:'اصول طراحی UI برای وبلاگ‌های لوکس و مینیمال',excerpt:'چگونه با فضای خالی، رنگ‌های محدود و تایپوگرافی دقیق حس اعتبار منتقل کنیم.',category:'طراحی',author:'مریم حسینی',date:'۸ خرداد ۱۴۰۴',readTime:'۱۲ دقیقه',minutes:12},
+  {id:6,slug:'image-seo',title:'سئوی تصاویر در وبلاگ: آنچه باید بدانید',excerpt:'بهینه‌سازی نام فایل، متن جایگزین و فشرده‌سازی تصاویر.',category:'سئو',author:'علی رضایی',date:'۷ خرداد ۱۴۰۴',readTime:'۹ دقیقه',minutes:9}
+];
+
+const news = [
+  {id:0,date:'۱۲ خرداد',title:'گوگل الگوریتم جدید خود را با تمرکز بر محتوای تخصصی معرفی کرد'},
+  {id:1,date:'۱۱ خرداد',title:'رشد ۲۵ درصدی استفاده از ابزارهای هوش مصنوعی در تولید محتوای فارسی'},
+  {id:2,date:'۱۰ خرداد',title:'پلتفرم‌های وبلاگ‌نویسی ایرانی به قابلیت ذخیره خودکار مجهز می‌شوند'},
+  {id:3,date:'۹ خرداد',title:'نرخ مطالعه مقالات بلند فارسی ۱۸ درصد افزایش یافت'},
+  {id:4,date:'۸ خرداد',title:'ابزار جدید سئو برای زبان فارسی با پشتیبانی از نیم‌فاصله معرفی شد'}
+];
+
+/* ============ Utilities ============ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const bookmarkSet = new Set();
+
+let toastTimer;
+function showToast(msg){
+  $('#toastMessage').textContent = msg;
+  $('#toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>$('#toast').classList.remove('show'), 4000);
+}
+
+function articleCardHTML(a){
+  return `
+  <article class="article-card" data-article="${a.id}">
+    <div class="article-card-image">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250'%3E%3Crect width='400' height='250' fill='%23${['d4c9b8','c4b69e','b8a88a','e8e0d4','d9cebc','cfc3ae'][a.id%6]}'/%3E%3Ctext x='200' y='135' font-family='sans-serif' font-size='14' fill='%230F1E2E' text-anchor='middle' opacity='0.4'%3E${a.category}%3C/text%3E%3C/svg%3E" alt="${a.title}">
+    </div>
+    <div class="article-card-body">
+      <span class="article-card-category">${a.category}</span>
+      <h3 class="article-card-title">${a.title}</h3>
+      <p class="article-card-excerpt">${a.excerpt}</p>
+      <div class="article-card-meta">
+        <span>${a.author}</span><span class="dot"></span><span>${a.readTime}</span>
+        <button class="bookmark-btn ${bookmarkSet.has(a.id)?'active':''}" data-bookmark="${a.id}" aria-label="ذخیره">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        </button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function newsItemHTML(n){
+  return `<a class="news-item" data-news="${n.id}"><span class="news-date">${n.date}</span><span class="news-title">${n.title}</span></a>`;
+}
+
+function renderHome(){
+  $('#homeArticles').innerHTML = articles.slice(0,6).map(articleCardHTML).join('');
+  $('#homeNews').innerHTML = news.slice(0,4).map(newsItemHTML).join('');
+  bindCardEvents();
+}
+
+function bindCardEvents(){
+  $$('.article-card').forEach(card=>{
+    card.addEventListener('click', e=>{
+      if(e.target.closest('.bookmark-btn')) return;
+      const id = +card.dataset.article;
+      navigate('/article/'+articles[id].slug);
+    });
+  });
+  $$('.bookmark-btn').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      e.stopPropagation();
+      const id = +btn.dataset.bookmark;
+      if(bookmarkSet.has(id)){ bookmarkSet.delete(id); btn.classList.remove('active'); showToast('مقاله از لیست ذخیره‌شده‌ها حذف شد.'); }
+      else { bookmarkSet.add(id); btn.classList.add('active'); showToast('مقاله به لیست ذخیره‌شده‌ها اضافه شد.'); }
+    });
+  });
+  $$('[data-article]').forEach(el=>{
+    if(el.classList.contains('article-card')) return;
+    el.addEventListener('click', ()=>{
+      const id = +el.dataset.article;
+      navigate('/article/'+articles[id].slug);
+    });
+  });
+  $$('[data-news]').forEach(el=>{
+    el.addEventListener('click', ()=>showToast('صفحه جزئیات خبر به‌زودی...'));
+  });
+}
+
+/* ============ Router ============ */
+let currentPath = '/';
+
+function navigate(path, push=true){
+  const [base, param] = path.split('/').slice(1).reduce((acc, seg, i, arr) => {
+    if(i===0) return [seg];
+    return [acc[0], seg];
+  }, []) || [];
+  const viewKey = '/' + (path.split('/')[1] || '');
+  
+  // Determine view
+  let view = '/404';
+  let matchedArticle = null;
+  
+  if(path === '/' ) view = '/';
+  else if(path.startsWith('/article/')) { view = '/article'; const slug = path.split('/')[2]; matchedArticle = articles.find(a=>a.slug===slug); if(!matchedArticle) view='/404'; }
+  else if(['/articles','/news','/services','/write-for-us','/studio','/about','/contact','/auth','/dashboard'].includes(path)) view = path;
+  else if(path.startsWith('/author/')) view='/dashboard';
+  
+  $$('.page-view').forEach(v=>v.classList.toggle('active', v.dataset.view===view));
+  
+  // Render view-specific content
+  if(view==='/article' && matchedArticle) renderArticle(matchedArticle);
+  if(view==='/articles') renderArticlesList();
+  if(view==='/news') renderNewsList();
+  if(view==='/dashboard') renderDashboard();
+  
+  // Scroll & progress
+  window.scrollTo({top:0, behavior:'instant'});
+  updateProgress();
+  currentPath = path;
+  if(push && location.hash !== '#'+path) history.pushState({path}, '', '#'+path);
+  // Update nav active
+  $$('.nav-main a').forEach(a=>{
+    const link = a.dataset.link;
+    a.classList.toggle('active', link && path.startsWith(link) && link!=='/');
+  });
+  // Reveal visible
+  requestAnimationFrame(()=>{
+    $$('.reveal').forEach(el=>{
+      const r = el.getBoundingClientRect();
+      if(r.top < window.innerHeight) el.classList.add('visible');
+    });
+  });
+}
+
+function renderArticle(a){
+  $('#articleContent').innerHTML = `
+    <div class="breadcrumbs"><a data-link="/">خانه</a><span>/</span><a data-link="/articles">مقالات</a><span>/</span><span>${a.title}</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px">
+      <span style="font-size:.85rem;font-weight:600;color:var(--accent-bronze)">${a.category}</span>
+      <button class="focus-btn" id="focusToggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        حالت تمرکز
+      </button>
+    </div>
+    <h1>${a.title}</h1>
+    <p class="article-lead">${a.excerpt}</p>
+    <div class="article-meta">
+      <div class="author-chip"><div class="avatar">${a.author[0]}</div><span>${a.author}</span></div>
+      <span class="dot"></span><span>${a.date}</span>
+      <span class="dot"></span><span>${a.readTime} مطالعه</span>
+    </div>
+    <div class="article-featured-image"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='%23d4c9b8'/%3E%3C/svg%3E" alt="${a.title}"></div>
+    <div class="article-body">
+      <p>این یک نمونه محتوای مقاله برای نمایش ساختار صفحه است. در نسخه نهایی، متن کامل مقاله به همراه تصاویر، نقل‌قول‌ها و نکات کلیدی در این بخش قرار می‌گیرد.</p>
+      <h2>چرا هویت بصری مهم است؟</h2>
+      <p>هویت بصری نه تنها اعتماد مخاطب را جلب می‌کند، بلکه تجربه خواندن را لذت‌بخش‌تر می‌سازد. انتخاب درست پالت رنگی، تایپوگرافی و فضای خالی می‌تواند تفاوت بزرگی ایجاد کند.</p>
+      <blockquote>«طراحی خوب دیده نمی‌شود؛ فقط حس می‌شود.» — پل رند</blockquote>
+      <h3>گام اول: انتخاب رنگ</h3>
+      <p>پالت رنگی تحریریه لوکس شامل سرمه‌ای عمیق، عاجی گرم و طلایی شامپاینی است که حس اعتبار و آرامش را منتقل می‌کند.</p>
+      <h3>گام دوم: تایپوگرافی</h3>
+      <p>برای متون فارسی، استفاده از فونت‌هایی مانند وزیرمتن یا ایران‌سنس با فاصله خطوط مناسب (۱.۹ تا ۲) توصیه می‌شود.</p>
+      <ul><li>فاصله خطوط متن بدنه حداقل ۱.۹</li><li>عدم استفاده از letter-spacing برای فارسی</li><li>اندازه متن بدنه حداقل ۱۶ پیکسل</li></ul>
+    </div>
+    <div class="article-actions">
+      <button class="action-btn primary" data-bookmark="${a.id}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        ذخیره مقاله
+      </button>
+      <button class="action-btn" data-copy-link>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        کپی لینک
+      </button>
+      <button class="action-btn" data-share>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        اشتراک‌گذاری
+      </button>
+    </div>
+    <div class="article-tags">
+      <span class="tag">${a.category}</span><span class="tag">وبلاگ‌نویسی</span><span class="tag">طراحی</span>
+    </div>
+    <div class="related">
+      <h3 style="margin-bottom:24px">مقالات مرتبط</h3>
+      <div class="cards-3">${articles.filter(x=>x.id!==a.id).slice(0,3).map(articleCardHTML).join('')}</div>
+    </div>
+  `;
+  bindCardEvents();
+  const focusBtn = $('#focusToggle');
+  if(focusBtn) focusBtn.addEventListener('click', ()=>{ document.body.classList.toggle('focus-mode'); showToast(document.body.classList.contains('focus-mode')?'حالت تمرکز فعال شد.':'حالت تمرکز غیرفعال شد.'); });
+  const copyBtn = $('[data-copy-link]');
+  if(copyBtn) copyBtn.addEventListener('click', ()=>{ navigator.clipboard?.writeText(location.href).then(()=>showToast('لینک کپی شد.')).catch(()=>showToast('کپی لینک امکان‌پذیر نیست.')); });
+  const shareBtn = $('[data-share]');
+  if(shareBtn) shareBtn.addEventListener('click', ()=>showToast('لینک اشتراک‌گذاری آماده شد.'));
+}
+
+function renderArticlesList(){
+  const grid = $('#allArticles');
+  if(!grid) return;
+  const cat = $('#filterCategory')?.value || '';
+  const q = $('#filterSearch')?.value.trim() || '';
+  const sort = $('#filterSort')?.value || 'newest';
+  let list = articles.filter(a=>{
+    if(cat && a.category!==cat) return false;
+    if(q && !(a.title.includes(q)||a.excerpt.includes(q))) return false;
+    return true;
+  });
+  if(sort==='shortest') list.sort((a,b)=>a.minutes-b.minutes);
+  else if(sort==='longest') list.sort((a,b)=>b.minutes-a.minutes);
+  else list.sort((a,b)=>b.id-a.id);
+  grid.innerHTML = list.length ? list.map(articleCardHTML).join('') : '<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--text-muted)">مقاله‌ای مطابق فیلتر یافت نشد.</div>';
+  bindCardEvents();
+}
+
+function renderNewsList(){
+  const list = $('#allNews');
+  if(!list) return;
+  list.innerHTML = news.map(newsItemHTML).join('');
+  $$('[data-news]').forEach(el=>el.addEventListener('click', ()=>showToast('صفحه جزئیات خبر به‌زودی...')));
+}
+
+function renderDashboard(){
+  const box = $('#dashSaved');
+  if(!box) return;
+  if(bookmarkSet.size===0){
+    box.innerHTML = '<p style="color:var(--text-muted);padding:24px 0">هنوز مقاله‌ای ذخیره نکرده‌اید. از صفحه مقالات، مقاله‌های موردعلاقه خود را ذخیره کنید.</p>';
+  } else {
+    box.innerHTML = [...bookmarkSet].map(id=>{
+      const a = articles[id];
+      return `<div class="dash-item"><div><strong>${a.title}</strong><div style="font-size:.8rem;color:var(--text-muted)">${a.author} • ${a.readTime}</div></div><button class="action-btn" data-article="${a.id}">مطالعه</button></div>`;
+    }).join('');
+    $$('[data-article]', box).forEach(el=>el.addEventListener('click', ()=>navigate('/article/'+articles[+el.dataset.article].slug)));
+  }
+}
+
+/* ============ Global link handler ============ */
+document.addEventListener('click', e=>{
+  const link = e.target.closest('[data-link]');
+  if(link){
+    e.preventDefault();
+    const path = link.dataset.link;
+    navigate(path);
+    if($('#drawer').classList.contains('open')) $('#drawer').classList.remove('open');
+  }
+});
+
+/* ============ Drawer ============ */
+$('#drawerOpen')?.addEventListener('click', ()=>$('#drawer').classList.add('open'));
+$('#drawerClose')?.addEventListener('click', ()=>$('#drawer').classList.remove('open'));
+$('#drawer')?.addEventListener('click', e=>{ if(e.target.id==='drawer') $('#drawer').classList.remove('open'); });
+
+/* ============ Search ============ */
+const searchModal = $('#searchModal');
+$('#searchToggle')?.addEventListener('click', ()=>{ searchModal.classList.add('open'); setTimeout(()=>$('#searchInput').focus(),100); });
+$('#searchClose')?.addEventListener('click', ()=>searchModal.classList.remove('open'));
+searchModal.addEventListener('click', e=>{ if(e.target===searchModal) searchModal.classList.remove('open'); });
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape' && searchModal.classList.contains('open')) searchModal.classList.remove('open');
+  if((e.ctrlKey||e.metaKey) && e.key==='k'){ e.preventDefault(); searchModal.classList.add('open'); setTimeout(()=>$('#searchInput').focus(),100); }
+});
+let searchDebounce;
+$('#searchInput')?.addEventListener('input', function(){
+  clearTimeout(searchDebounce);
+  const q = this.value.trim();
+  searchDebounce = setTimeout(()=>{
+    const results = $('#searchResults');
+    if(q.length < 2){
+      results.innerHTML = `<h4>ابزارهای سریع استودیو</h4>
+        <button class="quick-tool-item" data-link="/studio"><div class="quick-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><span>چک‌لیست سئو و خوانایی</span></button>
+        <button class="quick-tool-item" data-link="/studio"><div class="quick-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><span>محاسبه‌گر زمان مطالعه</span></button>`;
+      results.querySelectorAll('[data-link]').forEach(el=>el.addEventListener('click', ()=>{ navigate(el.dataset.link); searchModal.classList.remove('open'); }));
+      return;
+    }
+    const matches = articles.filter(a=>a.title.includes(q)||a.excerpt.includes(q)||a.category.includes(q));
+    if(matches.length===0){
+      results.innerHTML = '<div class="search-empty">نتیجه‌ای یافت نشد. عبارت دیگری را امتحان کنید.</div>';
+      return;
+    }
+    results.innerHTML = matches.map(a=>`
+      <button class="search-result-item" data-result="${a.slug}">
+        <div class="r-title">${a.title}</div>
+        <div class="r-cat">${a.category} • ${a.readTime}</div>
+      </button>`).join('');
+    results.querySelectorAll('[data-result]').forEach(el=>el.addEventListener('click', ()=>{
+      navigate('/article/'+el.dataset.result);
+      searchModal.classList.remove('open');
+      $('#searchInput').value='';
+    }));
+  }, 300);
+});
+
+/* ============ Newsletter & Forms ============ */
+document.addEventListener('submit', e=>{
+  const form = e.target;
+  if(form.matches('[data-newsletter]')){
+    e.preventDefault();
+    const input = form.querySelector('input');
+    if(input.value && input.value.includes('@')){ showToast('عضویت شما با موفقیت ثبت شد. خوش آمدید!'); input.value=''; }
+    else { showToast('لطفاً نشانی ایمیل معتبر وارد کنید.'); input.focus(); }
+  }
+  if(form.id==='contactForm'){ e.preventDefault(); if(validateForm(form)) { showToast('پیام شما ارسال شد. به‌زودی پاسخ می‌دهیم.'); form.reset(); } }
+  if(form.id==='writeForm'){ e.preventDefault(); if(validateForm(form)) { showToast('پیشنهاد شما دریافت شد. حداکثر ۳ روز کاری پاسخ می‌دهیم.'); form.reset(); } }
+  if(form.id==='authForm'){ e.preventDefault(); if(validateForm(form)) { showToast('لینک ورود به ایمیل شما ارسال شد.'); form.reset(); } }
+});
+
+function validateForm(form){
+  let ok = true;
+  form.querySelectorAll('.form-field').forEach(f=>f.classList.remove('invalid'));
+  form.querySelectorAll('[required]').forEach(input=>{
+    const field = input.closest('.form-field');
+    let invalid = false;
+    if(!input.value.trim()) invalid = true;
+    else if(input.type==='email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value)) invalid = true;
+    if(invalid){ field?.classList.add('invalid'); ok = false; }
+  });
+  return ok;
+}
+
+/* ============ FAQ ============ */
+document.addEventListener('click', e=>{
+  const q = e.target.closest('.faq-q');
+  if(q){ q.parentElement.classList.toggle('open'); }
+});
+
+/* ============ Dashboard tabs ============ */
+document.addEventListener('click', e=>{
+  const tab = e.target.closest('.dash-tab');
+  if(tab){
+    $$('.dash-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    $$('.dash-panel').forEach(p=>p.classList.toggle('active', p.dataset.panel===tab.dataset.tab));
+    if(tab.dataset.tab==='saved') renderDashboard();
+  }
+});
+
+/* ============ Studio tools ============ */
+$('#readCalcBtn')?.addEventListener('click', ()=>{
+  const text = $('#readCalcInput').value.trim();
+  const words = text.split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.round(words/200));
+  const res = $('#readCalcResult');
+  res.classList.add('show');
+  res.innerHTML = `تعداد کلمات: <strong>${words}</strong> • زمان تقریبی مطالعه: <strong>${minutes} دقیقه</strong>`;
+});
+$('#checklistBtn')?.addEventListener('click', ()=>{
+  const boxes = $$('.tool-card input[type="checkbox"]').filter(b=>b.closest('.tool-card')=== $('#checklistBtn').closest('.tool-card'));
+  const checked = boxes.filter(b=>b.checked).length;
+  const res = $('#checklistResult');
+  res.classList.add('show');
+  res.innerHTML = `${checked} از ${boxes.length} مورد رعایت شده است. ${checked===boxes.length?'🎉 عالی!':'موارد باقی‌مانده را تکمیل کنید.'}`;
+});
+
+/* ============ Articles filter ============ */
+['filterCategory','filterSort','filterSearch'].forEach(id=>{
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('input', renderArticlesList);
+});
+
+/* ============ Reading progress ============ */
+function updateProgress(){
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const p = docH > 0 ? (window.scrollY/docH)*100 : 0;
+  $('#readingProgress').style.width = p+'%';
+}
+window.addEventListener('scroll', updateProgress);
+
+/* ============ Reveal on scroll ============ */
+const revealObserver = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('visible'); revealObserver.unobserve(en.target); } });
+},{threshold:0.1, rootMargin:'0px 0px -40px 0px'});
+
+function observeReveals(){ $$('.reveal:not(.visible)').forEach(el=>revealObserver.observe(el)); }
+
+/* ============ Init ============ */
+function init(){
+  renderHome();
+  observeReveals();
+  // Handle hash on load
+  const hash = location.hash.replace('#','') || '/';
+  navigate(hash, false);
+}
+window.addEventListener('popstate', e=>{
+  const path = (e.state && e.state.path) || location.hash.replace('#','') || '/';
+  navigate(path, false);
+});
+init();
+</script>
+</body>
+</html>

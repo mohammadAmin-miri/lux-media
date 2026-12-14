@@ -1,0 +1,120 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Author {
+  id            Int       @id @default(autoincrement())
+  slug          String    @unique @db.VarChar(191)
+  name          String    @db.VarChar(191)
+  role          String    @db.VarChar(191)
+  bio           String    @db.Text
+  avatarInitial String    @db.VarChar(10)
+  articles      Article[]
+  createdAt     DateTime  @default(now())
+}
+
+model Article {
+  id         Int        @id @default(autoincrement())
+  slug       String     @unique @db.VarChar(191)
+  title      String     @db.VarChar(255)
+  excerpt    String     @db.Text
+  content    String     @db.LongText
+  category   String     @db.VarChar(100)
+  tags       String     @db.Text
+  featured   Boolean    @default(false)
+  coverColor String     @db.VarChar(20)
+  dateLabel  String     @db.VarChar(64)
+  readTime   String     @db.VarChar(64)
+  minutes    Int
+  published  Boolean    @default(true)
+  authorId   Int
+  author     Author     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  bookmarks  Bookmark[]
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  @@index([authorId])
+  @@index([category])
+  @@index([featured])
+  @@index([published])
+}
+
+model NewsItem {
+  id        Int      @id @default(autoincrement())
+  title     String   @db.VarChar(255)
+  summary   String   @db.Text
+  dateLabel String   @db.VarChar(64)
+  timeAgo   String   @db.VarChar(64)
+  category  String   @db.VarChar(100)
+  createdAt DateTime @default(now())
+
+  @@index([category])
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  email        String        @unique @db.VarChar(191)
+  name         String?       @db.VarChar(191)
+  role         String        @default("USER") @db.VarChar(20)
+  tokenVersion Int           @default(1)
+  bookmarks    Bookmark[]
+  pitches      WriterPitch[]
+  createdAt    DateTime      @default(now())
+}
+
+model MagicLinkToken {
+  id        Int       @id @default(autoincrement())
+  tokenHash String    @unique @db.VarChar(191)
+  email     String    @db.VarChar(191)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([email])
+}
+
+model Bookmark {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  articleId Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  article   Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, articleId])
+  @@index([articleId])
+}
+
+model NewsletterSubscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique @db.VarChar(191)
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(191)
+  email     String   @db.VarChar(191)
+  subject   String   @db.VarChar(255)
+  message   String   @db.Text
+  createdAt DateTime @default(now())
+}
+
+model WriterPitch {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(191)
+  email     String   @db.VarChar(191)
+  topic     String   @db.VarChar(255)
+  sampleUrl String?  @db.VarChar(500)
+  status    String   @default("received") @db.VarChar(32)
+  userId    Int?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
