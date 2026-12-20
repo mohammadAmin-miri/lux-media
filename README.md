@@ -6,7 +6,7 @@
 
 ## پیش‌نمایش آنلاین (Live Demo)
 
-- **آدرس سایت دمو:** [https://lux-media-demo.netlify.app](https://lux-media-demo.netlify.app) *(نسخه استاتیک و مرورگری برای نمایش زنده)*
+- **آدرس سایت دمو:** [https://p.viracraft.ir/lux-media/](https://p.viracraft.ir/lux-media/) *(نسخه استاتیک و مرورگری برای نمایش زنده)*
 
 ---
 
