@@ -8,6 +8,12 @@
 
 - **آدرس سایت دمو:** [https://p.viracraft.ir/lux-media/](https://p.viracraft.ir/lux-media/) *(نسخه استاتیک و مرورگری برای نمایش زنده)*
 
+### پیش‌نمایش رابط کاربری
+
+| نسخه دسکتاپ | نسخه موبایل |
+| :---: | :---: |
+| ![نمای دسکتاپ رسانه لوکس](./docs/screenshots/lux-media-desktop.png) | <img src="./docs/screenshots/lux-media-mobile.png" alt="نمای موبایل رسانه لوکس" width="260" /> |
+
 ---
 
 ## ویژگی‌های کلیدی
