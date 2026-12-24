@@ -63,8 +63,7 @@
 │   ├── components/            # کامپوننت‌های کلاینت (Header, Footer, HomeClient, SearchModal, ...)
 │   └── lib/                   # prisma.ts, auth.ts, security.ts
 ├── next.config.ts             # تنظیمات Next.js و هدرهای امنیتی
-├── .env.example               # الگوی متغیرهای محیطی
-└── Lux-Media-Code-And-Deploy-Guide.pdf  # مستندات کامل خط‌به‌خط + راهنمای دپلوی
+└── .env.example               # الگوی متغیرهای محیطی
 ```
 
 ---
@@ -119,5 +118,3 @@ npm run dev
    - `AUTH_SECRET` (رشته تصادفی حداقل ۳۲ کاراکتری)
    - `NEXT_PUBLIC_APP_URL` (دامنه `https://...` پروژه)
    - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`
-
-برای مشاهده راهنمای کامل دپلوی و توضیح خط‌به‌خط همه فایل‌ها می‌توانید به فایل [`Lux-Media-Code-And-Deploy-Guide.pdf`](./Lux-Media-Code-And-Deploy-Guide.pdf) مراجعه کنید.
